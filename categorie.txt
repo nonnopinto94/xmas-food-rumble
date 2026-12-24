@@ -1,0 +1,6 @@
+# Una categoria per riga. Le righe che iniziano con # vengono ignorate.
+Gusto
+Croccantezza
+Originalità
+Confezione
+Una tira l'altra

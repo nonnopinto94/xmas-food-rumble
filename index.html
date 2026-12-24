@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xmas Food Rumble</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥔</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<main class="telefono">
+  <p id="errore" class="errore" role="alert"></p>
+
+  <form id="login" hidden>
+    <h1>Xmas Food Rumble</h1>
+    <label>Nome <input type="text" name="utente" autocomplete="username" autocapitalize="words" required></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="primario">Entra</button>
+  </form>
+
+  <div id="gara" hidden style="display:grid;gap:1.5rem">
+    <header class="testata"><h1 id="ciao"></h1><button id="esci" type="button">Esci</button></header>
+    <section>
+      <h2>Le tue patatine</h2>
+      <form id="mie">
+        <label>Primo pacchetto <input type="text" name="p1" maxlength="60" required pattern=".*\S.*"></label>
+        <label>Secondo pacchetto <input type="text" name="p2" maxlength="60" required pattern=".*\S.*"></label>
+        <button class="primario">Salva</button>
+      </form>
+    </section>
+    <section>
+      <h2>Vota quelle degli altri</h2>
+      <p id="vuoto" style="margin:0">Nessuno ha ancora inserito le sue patatine. Compariranno qui da sole.</p>
+      <div id="altre" style="display:grid;gap:.75rem"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="vota.mjs"></script>
+</body>
+</html>

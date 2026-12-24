@@ -1,0 +1,64 @@
+:root { --pino: #0d3b2c; --pino2: #14513d; --oro: #ffc72e; --crema: #fff5dc; --rosso: #d62839; --nero: #14231c; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: var(--pino); color: var(--crema); font: 1rem/1.45 system-ui, sans-serif; }
+h1, h2, h3, .titolo { font-family: 'Lilita One', Impact, system-ui, sans-serif; font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { color: var(--oro); font-size: 2.6rem; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.primario { background: var(--oro); color: var(--nero); border: 0; border-radius: 10px; padding: .75rem 1.25rem; font-weight: 700; }
+.primario:hover { background: #ffd75f; }
+.errore { background: var(--rosso); color: #fff; border-radius: 10px; padding: .6rem .9rem; margin: 0; }
+.errore:empty { display: none; }
+form { display: grid; gap: .9rem; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+input[type=text], input[type=password] { width: 100%; border: 0; border-radius: 10px; padding: .75rem; background: #fff; color: var(--nero); }
+
+/* Telefono */
+.telefono { max-width: 34rem; margin: auto; padding: 1.25rem 1rem 4rem; display: grid; gap: 1.5rem; }
+.testata { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.testata h1 { font-size: 1.7rem; }
+.testata button { background: none; border: 0; color: var(--crema); text-decoration: underline; padding: .6rem 0; }
+#errore { position: sticky; top: .5rem; z-index: 1; }
+section { display: grid; gap: .75rem; }
+details { background: var(--crema); color: var(--nero); border-radius: 14px; }
+summary { padding: .9rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary h3 { font-size: 1.25rem; overflow-wrap: anywhere; }
+summary small { display: block; }
+.conta { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; border-radius: 99px; padding: .15rem .65rem; background: #ead9ac; }
+.conta.fatto { background: var(--pino2); color: #fff; }
+fieldset { border: 0; margin: 0; padding: 0 1rem 1rem; min-width: 0; }
+legend { padding: 0 0 .3rem; font-weight: 600; }
+.scala { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.scala button { height: 44px; padding: 0; border: 0; border-radius: 7px; background: #ead9ac; color: var(--nero); font-weight: 600; }
+.scala button[aria-pressed=true] { background: var(--rosso); color: #fff; }
+
+/* TV */
+.tv { min-height: 100dvh; padding: 4vh 4vw; display: grid; align-content: center; justify-items: center; gap: 3vh; text-align: center; font-size: clamp(1rem, 2.2vw, 2.4rem); }
+.tv h1 { font-size: clamp(2.6rem, 8vw, 9rem); }
+.tv h2 { font-size: clamp(1.8rem, 5vw, 6rem); color: var(--oro); }
+.tv p { margin: 0; }
+.tv form { width: min(22rem, 90vw); text-align: left; font-size: 1.1rem; }
+.rullo { min-height: 34vh; display: grid; align-content: center; gap: 2vh; }
+.nome { font-size: clamp(2.2rem, 8vw, 9rem); overflow-wrap: anywhere; }
+.pari { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3vh 4vw; }
+.pari > div { max-width: 28vw; }
+.pari .nome { font-size: clamp(1.3rem, 3.4vw, 4rem); }
+.gira { opacity: .55; }
+.vince { animation: arriva .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+.podio { display: flex; align-items: flex-end; justify-content: center; gap: 1.5vw; width: 92vw; }
+.posto { flex: 1 1 0; max-width: 26vw; min-width: 0; display: grid; gap: 1vh; animation: arriva .8s both; }
+.posto .titolo { font-size: clamp(1.1rem, 3vw, 3.4rem); overflow-wrap: anywhere; }
+.gradino { background: var(--pino2); border-radius: 14px 14px 0 0; display: grid; place-content: center; transform-origin: bottom; animation: sali .9s both; animation-delay: inherit; }
+.p2 { animation-delay: .9s; }
+.p1 { animation-delay: 1.8s; }
+.verdetto { animation: arriva .7s 2.4s both; }
+.p1 .gradino { height: 38vh; background: var(--oro); color: var(--nero); }
+.p2 .gradino { height: 26vh; }
+.p3 .gradino { height: 17vh; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@keyframes arriva { from { opacity: 0; transform: scale(.4); } }
+@keyframes sali { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
