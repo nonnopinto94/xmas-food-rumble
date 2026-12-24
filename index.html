@@ -24,8 +24,14 @@
     <section>
       <h2>Le tue patatine</h2>
       <form id="mie">
-        <label>Primo pacchetto <input type="text" name="p1" maxlength="60" required pattern=".*\S.*"></label>
-        <label>Secondo pacchetto <input type="text" name="p2" maxlength="60" required pattern=".*\S.*"></label>
+        <div class="pacco">
+          <label>Primo pacchetto <input type="text" name="p1" maxlength="60" required pattern=".*\S.*"></label>
+          <label>Tipo <select name="t1"><option value="classica">Classiche</option><option value="originale">Originali</option></select></label>
+        </div>
+        <div class="pacco">
+          <label>Secondo pacchetto <input type="text" name="p2" maxlength="60" required pattern=".*\S.*"></label>
+          <label>Tipo <select name="t2"><option value="classica">Classiche</option><option value="originale" selected>Originali</option></select></label>
+        </div>
         <button class="primario">Salva</button>
       </form>
     </section>

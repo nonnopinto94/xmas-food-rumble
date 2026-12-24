@@ -4,7 +4,7 @@
 body { margin: 0; min-height: 100dvh; background: var(--pino); color: var(--crema); font: 1rem/1.45 system-ui, sans-serif; }
 h1, h2, h3, .titolo { font-family: 'Lilita One', Impact, system-ui, sans-serif; font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
 h1 { color: var(--oro); font-size: 2.6rem; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 .primario { background: var(--oro); color: var(--nero); border: 0; border-radius: 10px; padding: .75rem 1.25rem; font-weight: 700; }
@@ -13,7 +13,7 @@ button { cursor: pointer; }
 .errore:empty { display: none; }
 form { display: grid; gap: .9rem; }
 label { display: grid; gap: .25rem; font-weight: 600; }
-input[type=text], input[type=password] { width: 100%; border: 0; border-radius: 10px; padding: .75rem; background: #fff; color: var(--nero); }
+input[type=text], input[type=password], select { width: 100%; border: 0; border-radius: 10px; padding: .75rem; background: #fff; color: var(--nero); }
 
 /* Telefono */
 .telefono { max-width: 34rem; margin: auto; padding: 1.25rem 1rem 4rem; display: grid; gap: 1.5rem; }
@@ -34,6 +34,9 @@ legend { padding: 0 0 .3rem; font-weight: 600; }
 .scala { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
 .scala button { height: 44px; padding: 0; border: 0; border-radius: 7px; background: #ead9ac; color: var(--nero); font-weight: 600; }
 .scala button[aria-pressed=true] { background: var(--rosso); color: #fff; }
+
+.pacco { display: grid; grid-template-columns: 1fr 8.5rem; gap: .6rem; }
+.pacco > label { min-width: 0; }
 
 /* Admin */
 section > p { margin: 0; }
@@ -65,9 +68,9 @@ a { color: var(--oro); }
 .p2 { animation-delay: .9s; }
 .p1 { animation-delay: 1.8s; }
 .verdetto { animation: arriva .7s 2.4s both; }
-.p1 .gradino { height: 38vh; background: var(--oro); color: var(--nero); }
-.p2 .gradino { height: 26vh; }
-.p3 .gradino { height: 17vh; }
+.p1 .gradino { height: 32vh; background: var(--oro); color: var(--nero); }
+.p2 .gradino { height: 22vh; }
+.p3 .gradino { height: 14vh; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @keyframes arriva { from { opacity: 0; transform: scale(.4); } }
 @keyframes sali { from { transform: scaleY(0); } }

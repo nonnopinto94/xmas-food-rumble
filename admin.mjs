@@ -1,4 +1,4 @@
-import { rpc, categorie, inRitardo, schedaCsv, el } from './comune.mjs';
+import { rpc, categorie, inRitardo, schedaCsv, el, TIPI } from './comune.mjs';
 
 const $ = id => document.getElementById(id);
 let p_admin = sessionStorage.getItem('admin');
@@ -65,7 +65,7 @@ async function disegna() {
         bottone('Aggiorna', () => disegna().then(() => errore(), errore)))),
     sezione('Partecipanti', ...nomi.map(n => rigaUtente(n, s.utenti[n])), el('h3', { textContent: 'Nuovo partecipante' }), rigaUtente()),
     sezione('Pacchetti', ...s.pacchetti.map(p => el('div', { className: 'riquadro testata' },
-      el('div', {}, el('strong', { textContent: p.nome }), el('div', { textContent: p.proprietario })),
+      el('div', {}, el('strong', { textContent: p.nome }), el('div', { textContent: `${TIPI[p.tipo]}, ${p.proprietario}` })),
       bottone('Elimina', () => fai('admin_elimina_pacchetto', { p_pacchetto: p.id }, `Eliminare "${p.nome}" e i voti ricevuti?`), 'pericolo')))),
     sezione('Schede dei voti (CSV)',
       el('p', { textContent: 'Una scheda per votante. Se il browser chiede di scaricare più file, consenti.' }),

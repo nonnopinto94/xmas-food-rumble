@@ -19,6 +19,8 @@ export async function rpc(nome, parametri) {
   throw new Error(messaggio || `Errore del server (${r.status})`);
 }
 
+export const TIPI = { classica: 'Classiche', originale: 'Originali' };
+
 export const leggiCategorie = testo =>
   [...new Set(testo.split(/\r?\n/).map(r => r.trim()).filter(r => r && !r.startsWith('#')))];
 
@@ -56,9 +58,12 @@ export function classifiche({ pacchetti, voti }, categorie) {
       categoria: c,
       classifica: ordina(pacchetti.map(p => ({ ...p, punti: punti(p, c) }))),
     })),
-    generale: ordina(pacchetti.map(p => {
-      const votate = categorie.map(c => punti(p, c)).filter(Boolean);
-      return { ...p, punti: votate.length ? media(votate) : 0 };
+    finali: Object.keys(TIPI).map(tipo => ({
+      tipo,
+      classifica: ordina(pacchetti.filter(p => p.tipo === tipo).map(p => {
+        const votate = categorie.map(c => punti(p, c)).filter(Boolean);
+        return { ...p, punti: votate.length ? media(votate) : 0 };
+      })),
     })),
   };
 }
@@ -80,8 +85,8 @@ export function schedaCsv(utente, { pacchetti, voti }, categorie) {
   const righe = [
     ['Scheda di', utente],
     [],
-    ['Patatine', 'Portate da', ...categorie],
-    ...pacchetti.filter(p => p.proprietario !== utente).map(p => [p.nome, p.proprietario, ...categorie.map(c =>
+    ['Patatine', 'Tipo', 'Portate da', ...categorie],
+    ...pacchetti.filter(p => p.proprietario !== utente).map(p => [p.nome, TIPI[p.tipo], p.proprietario, ...categorie.map(c =>
       voti.find(v => v.utente === utente && v.pacchetto === p.id && v.categoria === c)?.voto ?? '')]),
   ];
   return '\ufeff' + righe.map(r => r.map(cella).join(';')).join('\r\n') + '\r\n';

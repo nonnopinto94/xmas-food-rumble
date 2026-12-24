@@ -6,7 +6,7 @@ Gara di patatine tra parenti: ognuno porta due pacchetti, si assaggia e si vota 
 - `tv.html`: classifica finale animata. Si va avanti con Invio o con un clic.
 - `admin.html`: partecipanti, password, apertura e chiusura del voto, pacchetti, esportazione dei voti in CSV (una scheda per votante), azzeramento. Password separata.
 
-Il vincitore di una categoria è il pacchetto con la media più alta. Il vincitore generale ha la media più alta tra le medie di tutte le categorie.
+Il vincitore di una categoria è il pacchetto con la media più alta. Ogni pacchetto è di tipo Classiche o Originali: c'è un vincitore finale per ciascun tipo, quello con la media più alta tra le medie di tutte le categorie.
 
 ## Installazione
 

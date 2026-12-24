@@ -1,4 +1,4 @@
-import { rpc, categorie, classifiche, inRitardo, el } from './comune.mjs';
+import { rpc, categorie, classifiche, inRitardo, el, TIPI } from './comune.mjs';
 
 const palco = document.getElementById('palco');
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,32 +67,38 @@ async function categoria(finale, i) {
     el('div', { className: `rullo vince ${primi.length > 1 ? 'pari' : ''}` }, ...primi.map(p => el('div', {},
       el('div', { className: 'nome titolo', textContent: p.nome }),
       el('p', { textContent: `portate da ${p.proprietario}, media ${voto(p.punti)}` })))),
-    avanti(ultima ? 'E il vincitore è...' : 'Prossima categoria', () => ultima ? generale(finale) : categoria(finale, i + 1)));
+    avanti(ultima ? 'E ora i vincitori finali' : 'Prossima categoria', () => ultima ? vincitore(finale, 0) : categoria(finale, i + 1)));
   coriandoli(90);
 }
 
-async function generale({ generale: tutti }) {
-  await suspense('Vincitore assoluto', tutti.map(p => p.nome), 40);
+async function vincitore(finale, i) {
+  const { tipo, classifica: tutti } = finale.finali[i];
+  const prossimo = finale.finali[i + 1];
+  await suspense(`Vincitore ${TIPI[tipo]}`, tutti.map(p => p.nome), 40);
   const podio = tutti.filter(p => p.posizione <= 3);
   const primi = podio.filter(p => p.posizione === 1);
   const altri = podio.filter(p => p.posizione > 1);
   const ordine = [...altri.filter((_, i) => i % 2 === 0), ...primi, ...altri.filter((_, i) => i % 2)];
   mostra(
+    el('h2', { textContent: TIPI[tipo] }),
     el('h1', { className: 'verdetto', textContent: primi.length > 1 ? 'Pari merito!' : `Vince ${primi[0].proprietario}!` }),
     el('div', { className: 'podio' }, ...ordine.map(p =>
       el('div', { className: `posto p${p.posizione}` },
         el('div', { className: 'titolo', textContent: p.nome }),
         el('p', { textContent: p.proprietario }),
         el('div', { className: 'gradino' },
-          el('div', { className: 'titolo', textContent: `${p.posizione}°` }), el('p', { textContent: voto(p.punti) }))))));
+          el('div', { className: 'titolo', textContent: `${p.posizione}°` }), el('p', { textContent: voto(p.punti) }))))),
+    ...prossimo ? [avanti(`Ora le ${TIPI[prossimo.tipo]}`, () => vincitore(finale, i + 1))] : []);
+  const podioMostrato = palco.lastChild;
   if (!calmo) await attesa(2400);
-  coriandoli(300);
+  if (palco.lastChild === podioMostrato) coriandoli(300);
 }
 
 async function prepara() {
   const dati = await rpc('risultati', { p_password: password });
   const finale = classifiche(dati, elenco);
   finale.perCategoria = finale.perCategoria.filter(c => c.classifica.length);
+  finale.finali = finale.finali.filter(f => f.classifica.length);
   const mancano = inRitardo(dati, elenco);
   const titolo = el('h1', { textContent: 'Xmas Food Rumble' });
   if (!finale.perCategoria.length) {

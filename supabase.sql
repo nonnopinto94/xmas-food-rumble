@@ -18,6 +18,10 @@ create table if not exists public.pacchetti (
   unique (proprietario, numero)
 );
 
+alter table public.pacchetti add column if not exists tipo text check (tipo in ('classica', 'originale'));
+update public.pacchetti set tipo = case numero when 1 then 'classica' else 'originale' end where tipo is null;
+alter table public.pacchetti alter column tipo set not null;
+
 create table if not exists public.voti (
   utente text not null,
   pacchetto int not null references public.pacchetti on delete cascade,
@@ -61,12 +65,15 @@ begin
   );
 end $$;
 
-create or replace function public.salva_pacchetto(p_utente text, p_password text, p_numero int, p_nome text) returns void
+drop function if exists public.salva_pacchetto(text, text, int, text);
+-- p_tipo può mancare: le pagine ancora aperte dalla versione precedente non lo mandano.
+create or replace function public.salva_pacchetto(p_utente text, p_password text, p_numero int, p_nome text, p_tipo text default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v_nome text := public.verifica(p_utente, p_password);
 begin
-  insert into public.pacchetti (proprietario, numero, nome) values (v_nome, p_numero, trim(p_nome))
-  on conflict (proprietario, numero) do update set nome = excluded.nome;
+  insert into public.pacchetti (proprietario, numero, nome, tipo)
+  values (v_nome, p_numero, trim(p_nome), coalesce(p_tipo, case p_numero when 1 then 'classica' else 'originale' end))
+  on conflict (proprietario, numero) do update set nome = excluded.nome, tipo = coalesce(p_tipo, public.pacchetti.tipo);
 end $$;
 
 create or replace function public.vota(p_utente text, p_password text, p_pacchetto int, p_categoria text, p_voto int) returns void

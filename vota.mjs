@@ -1,4 +1,4 @@
-import { rpc, categorie, el } from './comune.mjs';
+import { rpc, categorie, el, TIPI } from './comune.mjs';
 
 const $ = id => document.getElementById(id);
 let chi = JSON.parse(localStorage.getItem('chi') || 'null');
@@ -42,7 +42,7 @@ function scheda(p, aperta) {
   });
   aggiorna();
   const d = el('details', { open: aperta },
-    el('summary', {}, el('div', {}, el('h3', { textContent: p.nome }), el('small', { textContent: `portate da ${p.proprietario}` })), conta),
+    el('summary', {}, el('div', {}, el('h3', { textContent: p.nome }), el('small', { textContent: `${TIPI[p.tipo]}, portate da ${p.proprietario}` })), conta),
     ...righe);
   d.dataset.id = p.id;
   return d;
@@ -69,7 +69,10 @@ async function entra() {
   const s = await aggiorna();
   localStorage.setItem('chi', JSON.stringify(chi));
   $('ciao').textContent = `Ciao ${s.utente}!`;
-  for (const p of s.pacchetti) if (p.proprietario === s.utente) $('mie').elements[`p${p.numero}`].value = p.nome;
+  for (const p of s.pacchetti) if (p.proprietario === s.utente) {
+    $('mie').elements[`p${p.numero}`].value = p.nome;
+    $('mie').elements[`t${p.numero}`].value = p.tipo;
+  }
   $('login').hidden = true;
   $('gara').hidden = false;
   setInterval(() => { if (!document.hidden) aggiorna().then(() => errore(), errore); }, 10000);
@@ -88,7 +91,7 @@ $('mie').addEventListener('submit', async ev => {
   bottone.disabled = true;
   try {
     for (const n of [1, 2]) {
-      await rpc('salva_pacchetto', { ...chi, p_numero: n, p_nome: ev.target.elements[`p${n}`].value });
+      await rpc('salva_pacchetto', { ...chi, p_numero: n, p_nome: ev.target.elements[`p${n}`].value, p_tipo: ev.target.elements[`t${n}`].value });
     }
     errore();
     bottone.textContent = 'Salvato!';
