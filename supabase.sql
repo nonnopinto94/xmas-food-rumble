@@ -114,6 +114,18 @@ begin
   ) from public.config c);
 end $$;
 
+-- Voti completi di valore, solo per l'esportazione.
+create or replace function public.admin_voti(p_admin text) returns json
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.verifica_admin(p_admin);
+  return (select json_build_object(
+    'utenti', (select coalesce(json_agg(k order by k), '[]') from jsonb_object_keys(c.utenti) k),
+    'pacchetti', (select coalesce(json_agg(p order by p.proprietario, p.numero), '[]') from public.pacchetti p),
+    'voti', (select coalesce(json_agg(v), '[]') from public.voti v)
+  ) from public.config c);
+end $$;
+
 -- p_vecchio null: aggiunge. p_nuovo null: elimina, con i suoi pacchetti e voti. Entrambi: rinomina e/o cambia password.
 create or replace function public.admin_utente(p_admin text, p_vecchio text, p_nuovo text, p_password text) returns void
 language plpgsql security definer set search_path = '' as $$
@@ -167,4 +179,4 @@ end $$;
 
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.stato, public.salva_pacchetto, public.vota, public.risultati,
-  public.admin_stato, public.admin_utente, public.admin_impostazioni, public.admin_elimina_pacchetto, public.admin_azzera to anon;
+  public.admin_stato, public.admin_voti, public.admin_utente, public.admin_impostazioni, public.admin_elimina_pacchetto, public.admin_azzera to anon;

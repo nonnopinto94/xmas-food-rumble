@@ -67,3 +67,22 @@ export function inRitardo({ utenti, pacchetti, voti }, categorie) {
   return utenti.filter(u => pacchetti.some(p => p.proprietario !== u && categorie.some(c =>
     !voti.some(v => v.utente === u && v.pacchetto === p.id && v.categoria === c))));
 }
+
+// L'apostrofo iniziale impedisce a Excel di eseguire come formula un nome scritto da un partecipante.
+const cella = v => {
+  const t = String(v).replace(/^[=+\-@\t\r]/, "'$&");
+  return /[";\r\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
+};
+
+// Scheda di un votante: una riga per pacchetto, una colonna per categoria, vuoto dove non ha votato.
+// Punto e virgola e BOM servono a Excel in italiano.
+export function schedaCsv(utente, { pacchetti, voti }, categorie) {
+  const righe = [
+    ['Scheda di', utente],
+    [],
+    ['Patatine', 'Portate da', ...categorie],
+    ...pacchetti.filter(p => p.proprietario !== utente).map(p => [p.nome, p.proprietario, ...categorie.map(c =>
+      voti.find(v => v.utente === utente && v.pacchetto === p.id && v.categoria === c)?.voto ?? '')]),
+  ];
+  return '\ufeff' + righe.map(r => r.map(cella).join(';')).join('\r\n') + '\r\n';
+}

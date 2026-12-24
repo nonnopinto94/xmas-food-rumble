@@ -1,4 +1,4 @@
-import { rpc, categorie, inRitardo, el } from './comune.mjs';
+import { rpc, categorie, inRitardo, schedaCsv, el } from './comune.mjs';
 
 const $ = id => document.getElementById(id);
 let p_admin = sessionStorage.getItem('admin');
@@ -11,6 +11,21 @@ async function fai(nome, parametri, conferma) {
   try {
     await rpc(nome, { p_admin, ...parametri });
     await disegna();
+    errore();
+  } catch (e) { errore(e); }
+}
+
+// Senza nome scarica le schede di tutti.
+async function esporta(nome) {
+  try {
+    const [dati, elenco] = await Promise.all([rpc('admin_voti', { p_admin }), categorie()]);
+    for (const utente of nome ? [nome] : dati.utenti) {
+      const href = URL.createObjectURL(new Blob([schedaCsv(utente, dati, elenco)], { type: 'text/csv' }));
+      el('a', { href, download: `scheda-${utente}.csv` }).click();
+      // Pausa: i browser scartano i download troppo ravvicinati.
+      await new Promise(r => setTimeout(r, 400));
+      URL.revokeObjectURL(href);
+    }
     errore();
   } catch (e) { errore(e); }
 }
@@ -52,6 +67,9 @@ async function disegna() {
     sezione('Pacchetti', ...s.pacchetti.map(p => el('div', { className: 'riquadro testata' },
       el('div', {}, el('strong', { textContent: p.nome }), el('div', { textContent: p.proprietario })),
       bottone('Elimina', () => fai('admin_elimina_pacchetto', { p_pacchetto: p.id }, `Eliminare "${p.nome}" e i voti ricevuti?`), 'pericolo')))),
+    sezione('Schede dei voti (CSV)',
+      el('p', { textContent: 'Una scheda per votante. Se il browser chiede di scaricare più file, consenti.' }),
+      el('div', { className: 'azioni' }, bottone('Scarica tutte', () => esporta(), 'primario'), ...nomi.map(n => bottone(n, () => esporta(n))))),
     sezione('Pagina TV', el('form', {
       className: 'riquadro',
       onsubmit: ev => { ev.preventDefault(); fai('admin_impostazioni', { p_password_tv: tv.value, p_aperte: null }); },

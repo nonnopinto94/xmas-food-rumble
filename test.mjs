@@ -1,6 +1,6 @@
 // node test.mjs
 import assert from 'node:assert/strict';
-import { classifiche, inRitardo, leggiCategorie } from './comune.mjs';
+import { classifiche, inRitardo, leggiCategorie, schedaCsv } from './comune.mjs';
 
 assert.deepEqual(leggiCategorie('# nota\nGusto\r\n\n Croccantezza \nGusto\n'), ['Gusto', 'Croccantezza']);
 
@@ -19,4 +19,10 @@ assert.deepEqual(perCategoria[0].classifica.map(r => [r.id, r.punti, r.posizione
 assert.deepEqual(perCategoria[1].classifica.map(r => r.id), [2, 1]);
 assert.deepEqual(generale.map(r => [r.id, r.punti]), [[2, 8], [1, 5], [3, 1]]);
 assert.deepEqual(inRitardo(dati, ['Gusto', 'Aria']), ['A', 'B']);
+
+const scheda = schedaCsv('A', {
+  pacchetti: [{ id: 1, nome: 'Mie', proprietario: 'A' }, { id: 2, nome: '=1+1;"x"', proprietario: 'B' }, { id: 3, nome: 'Dixi', proprietario: 'C' }],
+  voti: [v('A', 2, 'Gusto', 7), v('B', 3, 'Gusto', 2), v('A', 3, 'Aria', 10)],
+}, ['Gusto', 'Aria']);
+assert.equal(scheda, '\ufeffScheda di;A\r\n\r\nPatatine;Portate da;Gusto;Aria\r\n"\'=1+1;""x""";B;7;\r\nDixi;C;;10\r\n');
 console.log('ok');
