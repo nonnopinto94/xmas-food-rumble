@@ -35,6 +35,16 @@ legend { padding: 0 0 .3rem; font-weight: 600; }
 .scala button { height: 44px; padding: 0; border: 0; border-radius: 7px; background: #ead9ac; color: var(--nero); font-weight: 600; }
 .scala button[aria-pressed=true] { background: var(--rosso); color: #fff; }
 
+/* Admin */
+section > p { margin: 0; }
+a { color: var(--oro); }
+.riquadro { background: var(--pino2); border-radius: 14px; padding: 1rem; }
+.coppia { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.coppia label { min-width: 0; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.testata button.pericolo, .pericolo, .secondario { background: none; color: var(--crema); border: 2px solid var(--crema); border-radius: 10px; padding: .6rem 1rem; font-weight: 700; text-decoration: none; }
+.testata button.pericolo, .pericolo { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+
 /* TV */
 .tv { min-height: 100dvh; padding: 4vh 4vw; display: grid; align-content: center; justify-items: center; gap: 3vh; text-align: center; font-size: clamp(1rem, 2.2vw, 2.4rem); }
 .tv h1 { font-size: clamp(2.6rem, 8vw, 9rem); }

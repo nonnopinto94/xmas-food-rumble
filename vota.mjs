@@ -51,9 +51,11 @@ function scheda(p, aperta) {
 async function aggiorna() {
   const s = await rpc('stato', chi);
   const altri = s.pacchetti.filter(p => p.proprietario !== s.utente);
-  // Ridisegna solo se i pacchetti cambiano, per non disturbare chi sta votando.
-  if (JSON.stringify(altri) !== pacchetti) {
+  $('chiuse').hidden = s.aperte;
+  // Ridisegna solo se cambiano i pacchetti o il numero di voti (azzerati dall'admin), per non disturbare chi sta votando.
+  if (JSON.stringify(altri) !== pacchetti || s.voti.length !== voti.size) {
     pacchetti = JSON.stringify(altri);
+    voti.clear();
     for (const v of s.voti) voti.set(chiave(v.pacchetto, v.categoria), v.voto);
     const aperte = new Set([...document.querySelectorAll('details[open]')].map(d => +d.dataset.id));
     $('altre').replaceChildren(...altri.map(p => scheda(p, aperte.has(p.id))));

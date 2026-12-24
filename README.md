@@ -4,6 +4,7 @@ Gara di patatine tra parenti: ognuno porta due pacchetti, si assaggia e si vota 
 
 - `index.html`: login, i propri pacchetti, i voti. Da aprire sul telefono.
 - `tv.html`: classifica finale animata. Si va avanti con Invio o con un clic.
+- `admin.html`: partecipanti, password, apertura e chiusura del voto, pacchetti, azzeramento. Password separata.
 
 Il vincitore di una categoria è il pacchetto con la media più alta. Il vincitore generale ha la media più alta tra le medie di tutte le categorie.
 
@@ -11,7 +12,7 @@ Il vincitore di una categoria è il pacchetto con la media più alta. Il vincito
 
 1. Crea un progetto gratuito su [supabase.com](https://supabase.com).
 2. In **SQL Editor** incolla tutto `supabase.sql` e premi **Run**.
-3. In **Table Editor > config** modifica l'unica riga: `utenti` (vedi sotto) e `password_tv`.
+3. In **Table Editor > config** modifica l'unica riga: `utenti` (vedi sotto), `password_tv` e `password_admin`. Quella admin sceglila lunga: può cancellare tutto.
 4. In **Project Settings** copia l'URL del progetto e la chiave *publishable* in `config.mjs`. Mai la chiave *secret*.
 5. Su GitHub: **Settings > Pages > Deploy from a branch > main, / (root)**.
 
@@ -23,7 +24,7 @@ Il JSON sta in Supabase, nella colonna `utenti` di `config`, così le password n
 { "Nonna": "tombola", "Zio Piero": "torrone" }
 ```
 
-Si può modificare in ogni momento. Non cambiare un nome dopo che quella persona ha inserito pacchetti o voti: restano legati al nome vecchio.
+Si modifica da `admin.html`, che rinomina anche pacchetti e voti già inseriti. Se cambi un nome direttamente in Supabase, invece, pacchetti e voti restano legati al nome vecchio.
 
 ## Categorie
 
@@ -31,11 +32,7 @@ Una per riga in `categorie.txt`. Da decidere prima di votare: se rinomini una ca
 
 ## Ricominciare da zero
 
-In SQL Editor, cancella tutti i pacchetti e tutti i voti:
-
-```sql
-truncate public.pacchetti cascade;
-```
+In fondo a `admin.html`. La cancellazione è definitiva.
 
 ## Test
 
