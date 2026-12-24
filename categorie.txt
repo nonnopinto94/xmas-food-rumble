@@ -1,6 +1,9 @@
 # Una categoria per riga. Le righe che iniziano con # vengono ignorate.
+Packaging
+Sgranocchiabilità
 Gusto
-Croccantezza
-Originalità
-Confezione
-Una tira l'altra
+Salubrità
+Rapporto qualità/prezzo
+Originalità e ricercatezza
+Magna e tasi
+Un'altra?
