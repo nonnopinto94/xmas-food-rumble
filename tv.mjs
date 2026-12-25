@@ -1,4 +1,4 @@
-import { rpc, categorie, classifiche, inRitardo, el, TIPI } from './comune.mjs';
+import { rpc, categorie, classifiche, inRitardo, el, TIPI } from './comune.mjs?v=5';
 
 const palco = document.getElementById('palco');
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;

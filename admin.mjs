@@ -1,4 +1,4 @@
-import { rpc, categorie, inRitardo, schedaCsv, el, TIPI } from './comune.mjs';
+import { rpc, categorie, inRitardo, schedaCsv, el, TIPI } from './comune.mjs?v=5';
 
 const $ = id => document.getElementById(id);
 let p_admin = sessionStorage.getItem('admin');

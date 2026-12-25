@@ -1,5 +1,6 @@
 // node test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { classifiche, inRitardo, leggiCategorie, schedaCsv } from './comune.mjs';
 
 assert.deepEqual(leggiCategorie('# nota\nGusto\r\n\n Croccantezza \nGusto\n'), ['Gusto', 'Croccantezza']);
@@ -26,4 +27,11 @@ const scheda = schedaCsv('A', {
   voti: [v('A', 2, 'Gusto', 7), v('B', 3, 'Gusto', 2), v('A', 3, 'Aria', 10)],
 }, ['Gusto', 'Aria']);
 assert.equal(scheda, '\ufeffScheda di;A\r\n\r\nPatatine;Tipo;Portate da;Gusto;Aria\r\n"\'=1+1;""x""";Classiche;B;7;\r\nDixi;Originali;C;;10\r\n');
+
+// Tutti i file devono avere la stessa ?v=, altrimenti la cache del browser mescola versioni diverse e la pagina resta vuota.
+const link = ['index.html', 'tv.html', 'admin.html', 'vota.mjs', 'tv.mjs', 'admin.mjs', 'comune.mjs'].flatMap(f =>
+  [...readFileSync(new URL(f, import.meta.url), 'utf8').matchAll(/["'](?:\.\/)?\w+\.(?:mjs|css)(\?v=\d+)?["']/g)].map(m => m[1]));
+assert.equal(link.length, 10);
+assert.equal(new Set(link).size, 1);
+assert.ok(link[0]);
 console.log('ok');

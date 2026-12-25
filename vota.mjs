@@ -1,4 +1,4 @@
-import { rpc, categorie, el, TIPI } from './comune.mjs';
+import { rpc, categorie, el, TIPI } from './comune.mjs?v=5';
 
 const $ = id => document.getElementById(id);
 let chi = JSON.parse(localStorage.getItem('chi') || 'null');

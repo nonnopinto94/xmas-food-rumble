@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_KEY } from './config.mjs';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.mjs?v=5';
 
 export async function rpc(nome, parametri) {
   if (!SUPABASE_URL) throw new Error('Manca la configurazione in config.mjs');

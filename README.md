@@ -37,3 +37,11 @@ In fondo a `admin.html`. La cancellazione è definitiva.
 ## Test
 
 `node test.mjs`
+
+## Dopo una modifica al codice
+
+Aumenta il numero `?v=` in tutti i file `.html` e `.mjs`. GitHub Pages tiene i file in cache per 10 minuti: senza un numero nuovo il browser può mescolare file vecchi e nuovi e mostrare una pagina vuota. Per `categorie.txt` non serve.
+
+```
+sed -i 's/?v=5/?v=6/' *.html vota.mjs tv.mjs admin.mjs comune.mjs
+```
